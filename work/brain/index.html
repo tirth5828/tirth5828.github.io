@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>BRAIN, a multi-session agent orchestration system: Tirth Joshi</title>
+<meta name="description" content="A system of agent sessions that share one memory: an orchestrator session, one session per project reporting to it by message, a notes vault as the single source of truth, session hooks, and scripted checks on what leaves."/>
+<meta name="author" content="Tirth Joshi"/>
+<link rel="canonical" href="https://tirth5828.github.io/work/brain/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Tirth Joshi"/>
+<meta property="og:url" content="https://tirth5828.github.io/work/brain/"/>
+<meta property="og:title" content="BRAIN, a multi-session agent orchestration system"/>
+<meta property="og:description" content="An orchestrator session, one session per project, a notes vault as the single source of truth, session hooks and scripted checks on what leaves. Built and used every day."/>
+<meta property="og:image" content="https://tirth5828.github.io/og-image.png"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Tirth Joshi's face drawn as contour lines on one side and lines of code on the other, beside his name"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../../style.css"/>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="wordmark" href="../../">Tirth Joshi</a>
+  <nav class="topnav" aria-label="Site">
+    <a href="../../#experience">Experience</a>
+    <a href="../../#research">Research</a>
+    <a href="../../#play">Off the clock</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+  <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark theme">
+    <span class="theme-dot" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main id="main" class="page">
+  <a class="back" href="../../">Back to the home page</a>
+  <h1 class="page-h">BRAIN, a multi-session agent orchestration system</h1>
+  <p class="page-meta"><strong>Personal project</strong> · July 2026 to now · in daily use</p>
+
+  <p class="lede">
+    A system of AI agent sessions that share one memory. One orchestrator session keeps the record,
+    each project gets a session of its own that reports to it, and a notes vault is the single
+    source of truth. I built it, and I use it every day. This page is about how it is put together.
+  </p>
+
+  <section class="sec" id="design" aria-labelledby="design-h">
+    <h2 class="sec-h" id="design-h">How it is put together</h2>
+    <p>
+      <strong>One orchestrator, many project sessions.</strong> Work happens in project sessions,
+      one per project, each with its own folder and its own memory. When a session finishes, it sends
+      the orchestrator one closeout message: what changed, what is still open, and what is needed from
+      me. One combined message per session per day, not a stream of progress pings, so the orchestrator
+      reads a short list instead of a log.
+    </p>
+    <p>
+      <strong>A notes vault is the single source of truth.</strong> The orchestrator writes what it
+      learns into the vault: daily notes, one note per project, deadlines. Persistent memory sits beside
+      it, one fact per file, linked to related facts, with an index loaded at the start of every session.
+      When the vault and a memory disagree, the vault wins, and the memory is fixed.
+    </p>
+    <p>
+      <strong>Live dashboards.</strong> The orchestrator republishes a few pages from the vault,
+      so the current state can be read at a glance instead of asked for.
+    </p>
+
+    <figure class="fig">
+      <svg class="dg-wide" viewBox="0 0 960 272" role="img" aria-labelledby="dgb-t">
+        <title id="dgb-t">Project sessions each send one closeout message a day to the orchestrator session. The orchestrator reads and writes a notes vault, the single source of truth, together with persistent memory. It republishes live dashboards, reaches mail, calendars and tasks over MCP, and asks the owner before any key is used or anything is sent.</title>
+        <defs>
+          <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 10 5 0 10z"/></marker>
+        </defs>
+
+        <rect class="dg-box" x="1" y="1" width="230" height="56" rx="9"/>
+        <text class="dg-t" x="16" y="25">Project session</text><text class="dg-s" x="16" y="43">its own folder and memory</text>
+        <rect class="dg-box" x="1" y="79" width="230" height="56" rx="9"/>
+        <text class="dg-t" x="16" y="103">Project session</text><text class="dg-s" x="16" y="121">its own folder and memory</text>
+        <rect class="dg-box" x="1" y="157" width="230" height="56" rx="9" stroke-dasharray="4 4"/>
+        <text class="dg-t" x="16" y="181">New project</text><text class="dg-s" x="16" y="199">a session of its own</text>
+
+        <path class="dg-line" d="M231 29L328 88" marker-end="url(#ahb)"/>
+        <path class="dg-line" d="M231 107H328" marker-end="url(#ahb)"/>
+        <path class="dg-line" d="M231 185L328 126" marker-end="url(#ahb)"/>
+        <text class="dg-m" x="1" y="244">one closeout message</text>
+        <text class="dg-m" x="1" y="262">per session per day</text>
+
+        <rect class="dg-box prod" x="330" y="60" width="300" height="94" rx="10"/>
+        <text class="dg-t" x="348" y="98">Orchestrator session</text>
+        <text class="dg-s" x="348" y="120">reads every closeout, keeps the record</text>
+
+        <path class="dg-line" d="M480 156V196" marker-start="url(#ahb)" marker-end="url(#ahb)"/>
+        <rect class="dg-band" x="330" y="198" width="300" height="70" rx="10"/>
+        <text class="dg-t" x="348" y="226">Notes vault</text>
+        <text class="dg-s" x="348" y="248">single source of truth, plus memory</text>
+
+        <rect class="dg-box" x="730" y="1" width="229" height="56" rx="9"/>
+        <text class="dg-t" x="745" y="25">Live dashboards</text><text class="dg-s" x="745" y="43">republished from the vault</text>
+        <rect class="dg-box" x="730" y="90" width="229" height="56" rx="9"/>
+        <text class="dg-t" x="745" y="114">Mail, calendars, tasks</text><text class="dg-s" x="745" y="132">over MCP</text>
+        <rect class="dg-box human" x="730" y="186" width="229" height="64" rx="9"/>
+        <text class="dg-t" x="745" y="212">Owner</text><text class="dg-s" x="745" y="232">the yes for keys and sends</text>
+
+        <path class="dg-line" d="M630 84L728 31" marker-end="url(#ahb)"/>
+        <path class="dg-line" d="M630 112H728" marker-start="url(#ahb)" marker-end="url(#ahb)"/>
+        <path class="dg-line" d="M630 140L728 214" marker-end="url(#ahb)"/>
+      </svg>
+      <figcaption>The orchestrator, the project sessions and the vault.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="hooks" aria-labelledby="hooks-h">
+    <h2 class="sec-h" id="hooks-h">Hooks: the checklist arrives with the request</h2>
+    <p>
+      An agent that is told a rule once will forget it under load. So the rules that matter most are not
+      left to memory: hooks put them into the session at the moment they apply.
+    </p>
+    <p>
+      <strong>At session start,</strong> a hook gives the orchestrator the clock and the time zone, and
+      tells it to sweep everything that changed since the last check (mail, calendars, tasks) before it
+      answers anything, then refresh the dashboards.
+      <strong>On a request about mail,</strong> a second hook injects a fixed checklist: the exact window
+      to search, received and sent both, every page of results, every thread opened, and a closing line
+      that states how many threads were read. I added it after a few messages were missed; since then the
+      checklist comes with the request instead of depending on the agent remembering it.
+    </p>
+  </section>
+
+  <section class="sec" id="gates" aria-labelledby="gates-h">
+    <h2 class="sec-h" id="gates-h">Gates on what leaves</h2>
+    <p>
+      Two hard rules hold for every session. No API key or other credential is used without the owner's
+      yes, for that key and that run; being able to see a key is not permission to use it. And nothing is
+      sent, posted or published without the owner's explicit go.
+    </p>
+    <p>
+      Where a rule can be checked by a script, a script checks it, not the agent's own judgement.
+      Reusable skills carry their own verification scripts: a lint fails any outgoing draft that quotes a
+      number missing from the verified record, and a parse check runs on a dashboard before it is
+      republished.
+    </p>
+  </section>
+
+  <section class="sec" id="takeaways" aria-labelledby="take-h">
+    <h2 class="sec-h" id="take-h">What I take from it</h2>
+    <ol class="takeaways">
+      <li>Agents are reliable where the rules live in hooks and scripts, not in what the agent remembers.</li>
+      <li>One source of truth, and short closeouts into it, beat many agents that each keep their own record.</li>
+      <li>The owner's yes is a step in the system, not an afterthought.</li>
+    </ol>
+
+    <ul class="stack" aria-label="Stack">
+      <li>Claude Code</li><li>MCP</li><li>Hooks</li><li>Skills</li><li>Markdown vault</li><li>Python</li><li>Node.js</li>
+    </ul>
+
+    <h3 class="sub-h" id="numbers">Counted</h3>
+    <dl class="readout">
+      <div><dt>Project folders with their own sessions</dt><dd>35</dd></div>
+      <div><dt>Persistent memory notes</dt><dd>154</dd></div>
+      <div><dt>Notes in the vault</dt><dd>395</dd></div>
+      <div><dt>Daily notes</dt><dd>155 <span>since July 2026</span></dd></div>
+    </dl>
+    <p class="readout-note">Counted on 18 December 2026.</p>
+  </section>
+
+  <p class="sec"><a class="role-link" href="../ai-harness/">Also: AI harnesses for a fast-moving product team</a></p>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Tirth Joshi</span>
+  <span>New York</span>
+</footer>
+
+<script src="../../main.js"></script>
+</body>
+</html>
